@@ -70,3 +70,6 @@ function upd(dt){
  const s=(rt?1:0)-(lf?1:0);if(s)ang+=s*2.6*dt*Math.max(-1,Math.min(1,v/60));
  x+=Math.cos(ang)*v*dt;y+=Math.sin(ang)*v*dt;moved+=Math.abs(v)*dt;
  x=Math.max(R,Math.min(W-R,x));y=Math.max(R,Math.min(H-R,y));
+ const S=solids();
+ for(let p=0;p<2;p++)for(const r of S){const cx=Math.max(r.x,Math.min(x,r.x+r.w)),cy=Math.max(r.y,Math.min(y,r.y+r.h));
+  const dx=x-cx,dy=y-cy,d=Math.hypot(dx,dy);if(d<R&&d>0){x+=dx/d*(R-d);y+=dy/d*(R-d);if(Math.abs(v)>40)v*=.7;}}
