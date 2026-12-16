@@ -98,3 +98,9 @@ function draw(){
  if(L.hyd){ctx.fillStyle=water<L.tank?'#4cc9f0':'#2a7f99';ctx.beginPath();ctx.arc(L.hyd[0],L.hyd[1],16,0,7);ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();txt('H₂O',L.hyd[0],L.hyd[1]+5,14,'center','#0b2530');}
  sw.forEach(q=>{const g=gates[q.g];ctx.fillStyle=q.on?'#2f3a30':g.c;ctx.beginPath();ctx.arc(q.x,q.y,14,0,7);ctx.fill();ctx.strokeStyle=g.c;ctx.lineWidth=3;ctx.stroke();});
  gates.forEach(g=>{if(g.open){ctx.strokeStyle=g.c;ctx.lineWidth=1;ctx.setLineDash([4,4]);ctx.strokeRect(g.x,g.y,g.w,g.h);ctx.setLineDash([]);}else{ctx.fillStyle=g.c;ctx.fillRect(g.x,g.y,g.w,g.h);}});
+ fires.forEach(f=>{if(f.hp<=0)return;const s=.55+.45*f.hp/100,fl=Math.sin(clock*14+f.x)*2;
+  ctx.fillStyle='#ff5a36';ctx.beginPath();ctx.arc(f.x,f.y,(f.r+fl)*s+4,0,7);ctx.fill();
+  ctx.fillStyle='#ffb347';ctx.beginPath();ctx.arc(f.x,f.y-2,(f.r*.65+fl/2)*s+2,0,7);ctx.fill();
+  ctx.fillStyle='#fff3b0';ctx.beginPath();ctx.arc(f.x,f.y-3,f.r*.3*s,0,7);ctx.fill();
+  ctx.fillStyle='#111';ctx.fillRect(f.x-14,f.y-26,28,4);ctx.fillStyle='#ff5a36';ctx.fillRect(f.x-14,f.y-26,28*f.hp/100,4);});
+ ctx.fillStyle='#4cc9f0';parts.forEach(p=>{ctx.globalAlpha=Math.min(1,p.l*3);ctx.beginPath();ctx.arc(p.x,p.y,3,0,7);ctx.fill();});ctx.globalAlpha=1;
