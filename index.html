@@ -51,3 +51,9 @@ function los(S,x0,y0,x1,y1){const d=Math.hypot(x1-x0,y1-y0),n=Math.floor(d/6);
  for(let i=2;i<n;i++){if(inSolid(x0+(x1-x0)*i/n,y0+(y1-y0)*i/n,S))return false;}return true;}
 function wrap(a){while(a>Math.PI)a-=2*Math.PI;while(a<-Math.PI)a+=2*Math.PI;return a;}
 function flash(s){msg=s;msgT=2.5;}
+function end(win){st=win?'win':'lose';const o=document.getElementById('ov'),h=document.getElementById('oh'),p=document.getElementById('op'),b=document.getElementById('go');
+ o.style.display='flex';
+ if(win){const bonus=Math.ceil(t)*5+(LV[lv].refill?0:Math.floor(water)*3);score+=bonus;
+  if(lv===0){base=score;h.textContent='Level 1 clear';p.textContent='All fires out. Time and water bonus: '+bonus+'. Score: '+score+'. Next level adds locked alleys and a fixed water tank with no refill.';b.textContent='Start level 2';}
+  else{hs=Math.max(hs,score);h.textContent='City saved';p.textContent='Final score '+score+' (best '+hs+'). Bonus this level: '+bonus+'.';b.textContent='Play again';}
+ }else{h.textContent=water<=0&&t>0?'Out of water':'Time is up';p.textContent=water<=0&&t>0?'The tank ran dry with fires still burning. Spray only when a fire is in range and in line of sight.':'The fires spread before you got to them. Take a shorter route and spray only the fires.';b.textContent='Retry level '+(lv+1);}}
