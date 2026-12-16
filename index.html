@@ -108,3 +108,15 @@ function draw(){
   ctx.fillStyle='#d62d20';ctx.fillRect(-16,-8,32,16);ctx.fillStyle='#f3f3f3';ctx.fillRect(-14,-1.5,18,3);
   ctx.fillStyle='#8f1d14';ctx.fillRect(6,-8,10,16);ctx.fillStyle='#9fd8ee';ctx.fillRect(12,-6,3,12);
   ctx.fillStyle=Math.floor(clock*6)%2?'#4cc9f0':'#ffd23f';ctx.fillRect(5,-9,3,4);ctx.fillRect(5,5,3,4);ctx.restore();}
+ ctx.fillStyle='rgba(15,18,20,.82)';ctx.fillRect(0,0,W,28);
+ txt('Level '+(lv+1)+': '+L.name,10,20,19);
+ txt('Fires '+fires.filter(f=>f.hp<=0).length+'/'+fires.length,230,20,19);
+ txt('Score '+score,330,20,19);
+ txt('Time '+Math.ceil(t),430,20,19,'left',t<10?'#ff5a36':'#eef1f3');
+ txt('Water',500,20,19);ctx.fillStyle='#111';ctx.fillRect(552,8,160,12);ctx.fillStyle=water<30?'#ff5a36':'#4cc9f0';ctx.fillRect(552,8,160*water/L.tank,12);
+ txt(Math.ceil(water)+'',722,20,19);
+ let h='';
+ if(st==='play'){if(msgT>0)h=msg;else if(lv===0){if(moved<80)h='Drive with the arrow keys or WASD';else if(fires.every(f=>f.hp===100)&&water===L.tank)h='Get within range, face a fire and hold Space to spray';else if(water<50)h='Low on water: park on the blue hydrant to refill';}
+  else if(gates.some(g=>!g.open)&&msgT<=0&&moved<80)h='Drive over the round switches to open the colored gates';}
+ if(h){ctx.fillStyle='rgba(15,18,20,.82)';ctx.fillRect(100,H-34,600,28);txt(h,W/2,H-14,19,'center');}
+}
