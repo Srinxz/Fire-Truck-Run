@@ -61,3 +61,12 @@ document.getElementById('go').onclick=()=>{if(st==='title')begin(0);else if(st==
 document.getElementById('rs').onclick=()=>{if(st==='title')return;begin(lv);};
 addEventListener('keydown',e=>{const key=e.key.length===1?e.key.toLowerCase():e.key;k[key]=1;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key)&&e.target.tagName!=='BUTTON')e.preventDefault();if(e.key==='r'&&st!=='title')begin(lv);});
 addEventListener('keyup',e=>{const key=e.key.length===1?e.key.toLowerCase():e.key;k[key]=0;});
+function upd(dt){
+ if(st!=='play')return;
+ clock+=dt;t-=dt;if(msgT>0)msgT-=dt;
+ const up=k.ArrowUp||k.w,dn=k.ArrowDown||k.s,lf=k.ArrowLeft||k.a,rt=k.ArrowRight||k.d;
+ if(up)v+=260*dt;else if(dn)v-=220*dt;else v-=Math.sign(v)*Math.min(Math.abs(v),180*dt);
+ v=Math.max(-90,Math.min(170,v));
+ const s=(rt?1:0)-(lf?1:0);if(s)ang+=s*2.6*dt*Math.max(-1,Math.min(1,v/60));
+ x+=Math.cos(ang)*v*dt;y+=Math.sin(ang)*v*dt;moved+=Math.abs(v)*dt;
+ x=Math.max(R,Math.min(W-R,x));y=Math.max(R,Math.min(H-R,y));
