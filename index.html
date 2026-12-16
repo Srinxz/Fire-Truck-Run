@@ -73,3 +73,6 @@ function upd(dt){
  const S=solids();
  for(let p=0;p<2;p++)for(const r of S){const cx=Math.max(r.x,Math.min(x,r.x+r.w)),cy=Math.max(r.y,Math.min(y,r.y+r.h));
   const dx=x-cx,dy=y-cy,d=Math.hypot(dx,dy);if(d<R&&d>0){x+=dx/d*(R-d);y+=dy/d*(R-d);if(Math.abs(v)>40)v*=.7;}}
+ for(const q of sw)if(!q.on&&Math.hypot(x-q.x,y-q.y)<20){q.on=true;gates[q.g].open=true;flash('Switch on: gate open');}
+ const L=LV[lv];
+ if(L.hyd&&Math.hypot(x-L.hyd[0],y-L.hyd[1])<30&&water<L.tank){water=Math.min(L.tank,water+50*dt);}
