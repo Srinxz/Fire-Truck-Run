@@ -94,3 +94,7 @@ function draw(){
  ctx.strokeStyle='rgba(244,185,66,.35)';ctx.lineWidth=2;ctx.setLineDash([14,12]);
  [30,185,345,470].forEach(yy=>{ctx.beginPath();ctx.moveTo(0,yy);ctx.lineTo(W,yy);ctx.stroke();});
  [35,270,530,765].forEach(xx=>{ctx.beginPath();ctx.moveTo(xx,0);ctx.lineTo(xx,H);ctx.stroke();});ctx.setLineDash([]);
+ L.blocks.forEach((b,i)=>{ctx.fillStyle=COL[i%COL.length];ctx.fillRect(b[0],b[1],b[2],b[3]);ctx.fillStyle='rgba(255,255,255,.07)';ctx.fillRect(b[0]+4,b[1]+4,b[2]-8,Math.min(b[3]-8,10));});
+ if(L.hyd){ctx.fillStyle=water<L.tank?'#4cc9f0':'#2a7f99';ctx.beginPath();ctx.arc(L.hyd[0],L.hyd[1],16,0,7);ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();txt('H₂O',L.hyd[0],L.hyd[1]+5,14,'center','#0b2530');}
+ sw.forEach(q=>{const g=gates[q.g];ctx.fillStyle=q.on?'#2f3a30':g.c;ctx.beginPath();ctx.arc(q.x,q.y,14,0,7);ctx.fill();ctx.strokeStyle=g.c;ctx.lineWidth=3;ctx.stroke();});
+ gates.forEach(g=>{if(g.open){ctx.strokeStyle=g.c;ctx.lineWidth=1;ctx.setLineDash([4,4]);ctx.strokeRect(g.x,g.y,g.w,g.h);ctx.setLineDash([]);}else{ctx.fillStyle=g.c;ctx.fillRect(g.x,g.y,g.w,g.h);}});
