@@ -76,3 +76,11 @@ function upd(dt){
  for(const q of sw)if(!q.on&&Math.hypot(x-q.x,y-q.y)<20){q.on=true;gates[q.g].open=true;flash('Switch on: gate open');}
  const L=LV[lv];
  if(L.hyd&&Math.hypot(x-L.hyd[0],y-L.hyd[1])<30&&water<L.tank){water=Math.min(L.tank,water+50*dt);}
+ const spray=k[' ']&&water>0;
+ if(spray){water=Math.max(0,water-14*dt);
+  for(let i=0;i<2;i++){const a=ang+(Math.random()-.5)*.28;parts.push({x:x+Math.cos(ang)*16,y:y+Math.sin(ang)*16,vx:Math.cos(a)*290+Math.cos(ang)*v*.3,vy:Math.sin(a)*290+Math.sin(ang)*v*.3,l:.45});}
+  for(const f of fires){if(f.hp<=0)continue;const dx=f.x-x,dy=f.y-y,d=Math.hypot(dx,dy);
+   if(d<130+f.r&&Math.abs(wrap(Math.atan2(dy,dx)-ang))<.3+Math.atan(f.r/Math.max(d,1))&&los(S,x,y,f.x,f.y)){f.hp-=50*dt;f.hit=1.5;if(f.hp<=0){score+=100;flash('Fire out +100');}}}}
+ for(const f of fires){if(f.hp>0){f.hit-=dt;if(f.hit<=0)f.hp=Math.min(100,f.hp+5*dt);}}
+ for(const p of parts){p.x+=p.vx*dt;p.y+=p.vy*dt;p.l-=dt;if(inSolid(p.x,p.y,S))p.l=0;}
+ parts=parts.filter(p=>p.l>0);
