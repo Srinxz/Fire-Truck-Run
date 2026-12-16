@@ -24,3 +24,11 @@ button.alt{background:var(--panel);border:1px solid var(--line);color:var(--ink)
 #bar{display:flex;gap:14px;align-items:center;justify-content:space-between;width:100%;max-width:880px;margin-top:10px;color:var(--mute);font-size:18px;flex-wrap:wrap}
 </style>
 </head>
+<body>
+<h1>Fire Truck Run</h1>
+<div id="wrap">
+<canvas id="c" width="800" height="500" aria-label="Fire Truck Run game"></canvas>
+<div id="ov"><h2 id="oh">Fire Truck Run</h2><p id="op">Drive through the city and put out every fire before the timer runs out.</p><button id="go">Start level 1</button></div>
+</div>
+<div id="bar"><span>Drive: arrow keys or WASD &nbsp; Spray: hold Space</span><button class="alt" id="rs">Restart level</button></div>
+<script>
