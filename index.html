@@ -40,3 +40,8 @@ const LV=[
 {name:'Locked alleys',time:60,tank:160,refill:false,blocks:L2B,fires:[[270,345],[530,185],[765,345],[400,255],[650,125]],
  gates:[{x:385,y:216,w:30,h:8,c:'#f4b942'},{x:640,y:142,w:20,h:8,c:'#7aa2ff'}],sw:[{x:40,y:185,g:0},{x:270,y:100,g:1}],hyd:null}];
 const COL=['#4a5560','#5b4f4a','#3f5361','#59564a','#4b4f66'];
+let lv=0,st='title',k={},x,y,ang,v,water,t,fires,gates,sw,parts,score=0,base=0,moved=0,msg='',msgT=0,clock=0,hs=0;
+function begin(i){lv=i;const L=LV[i];x=40;y=470;ang=0;v=0;water=L.tank;t=L.time;moved=0;parts=[];score=base;
+ fires=L.fires.map(f=>({x:f[0],y:f[1],hp:100,r:14,hit:0}));
+ gates=L.gates.map(g=>({...g,open:false}));sw=L.sw.map(s=>({...s,on:false}));st='play';
+ document.getElementById('ov').style.display='none';}
